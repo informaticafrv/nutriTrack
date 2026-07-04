@@ -1,16 +1,22 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
+import { listStagger } from '../../animations';
 
 @Component({
   selector: 'app-admin',
   standalone: false,
   templateUrl: './admin.component.html',
-  styleUrl: './admin.component.scss'
+  styleUrl: './admin.component.scss',
+  animations: [listStagger]
 })
 export class AdminComponent implements OnInit {
   usuarios: any[] = [];
   cargando: boolean = true;
-  private apiUrl = 'http://127.0.0.1:8000/api/admin/usuarios';
+  total: number = 0;
+  paginaActual: number = 1;
+  ultimaPagina: number = 1;
+  private apiUrl = `${environment.apiUrl}/admin/usuarios`;
 
   constructor(private http: HttpClient) {}
 
@@ -18,17 +24,28 @@ export class AdminComponent implements OnInit {
     this.cargarUsuarios();
   }
 
-  cargarUsuarios() {
+  cargarUsuarios(pagina: number = 1) {
     this.cargando = true;
-    this.http.get<any[]>(this.apiUrl).subscribe({
-      next: (data) => {
-        this.usuarios = data;
+    this.http.get<any>(`${this.apiUrl}?page=${pagina}`).subscribe({
+      next: (respuesta) => {
+        this.usuarios = respuesta.data;
+        this.total = respuesta.total;
+        this.paginaActual = respuesta.current_page;
+        this.ultimaPagina = respuesta.last_page;
         this.cargando = false;
       },
       error: () => {
         this.cargando = false;
       }
     });
+  }
+
+  paginaAnterior() {
+    if (this.paginaActual > 1) this.cargarUsuarios(this.paginaActual - 1);
+  }
+
+  paginaSiguiente() {
+    if (this.paginaActual < this.ultimaPagina) this.cargarUsuarios(this.paginaActual + 1);
   }
 
   eliminarUsuario(id: number, nombre: string) {

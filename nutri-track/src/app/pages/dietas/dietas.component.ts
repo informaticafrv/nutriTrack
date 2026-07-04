@@ -1,10 +1,12 @@
 import { Component, OnInit } from '@angular/core';
+import { listStagger } from '../../animations';
 
 @Component({
   selector: 'app-dietas',
   standalone: false,
   templateUrl: './dietas.component.html',
-  styleUrls: ['./dietas.component.scss']
+  styleUrls: ['./dietas.component.scss'],
+  animations: [listStagger]
 })
 export class DietasComponent implements OnInit {
   

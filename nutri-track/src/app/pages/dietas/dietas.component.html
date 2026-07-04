@@ -4,7 +4,7 @@
     <p class="text-muted">Selecciona tu perfil para que el buscador te avise de ingredientes no aptos.</p>
   </div>
 
-  <div class="row row-cols-1 row-cols-md-2 g-4 justify-content-center max-w-75 mx-auto">
+  <div class="row row-cols-1 row-cols-md-2 g-4 justify-content-center max-w-75 mx-auto" [@listStagger]="opcionesDietas.length">
     
     <div class="col" *ngFor="let dieta of opcionesDietas">
       <div class="card h-100 shadow-sm text-center" 

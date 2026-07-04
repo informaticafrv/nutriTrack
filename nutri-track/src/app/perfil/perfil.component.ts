@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { DiarioService } from '../services/diario.service';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-perfil',
@@ -9,7 +10,7 @@ import { DiarioService } from '../services/diario.service';
   styleUrl: './perfil.component.scss'
 })
 export class PerfilComponent implements OnInit {
-  private apiUrl = 'http://127.0.0.1:8000/api';
+  private apiUrl = `${environment.apiUrl}`;
 
   usuario = { nombre: '', email: '', miembroDesde: '' };
   guardando = false;

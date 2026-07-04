@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -17,10 +18,12 @@ import { HomeComponent } from './pages/home/home.component';
 import { FooterComponent } from './components/footer/footer.component';
 
 import { authInterceptor } from './interceptors/auth.interceptor';
+import { errorInterceptor } from './interceptors/error.interceptor';
 import { LoginComponent } from './pages/login/login.component';
 import { RegistroComponent } from './pages/registro/registro.component';
 import { PerfilComponent } from './perfil/perfil.component';
 import { AdminComponent } from './pages/admin/admin.component';
+import { CountUpDirective } from './directives/count-up.directive';
 
 @NgModule({
   declarations: [
@@ -36,16 +39,18 @@ import { AdminComponent } from './pages/admin/admin.component';
     LoginComponent,
     RegistroComponent,
     PerfilComponent,
-    AdminComponent
+    AdminComponent,
+    CountUpDirective
   ],
   imports: [
     BrowserModule,
+    BrowserAnimationsModule,
     AppRoutingModule,
     FormsModule,
     BaseChartDirective
   ],
   providers: [
-    provideHttpClient(withInterceptors([authInterceptor])),
+    provideHttpClient(withInterceptors([authInterceptor, errorInterceptor])),
     provideCharts(withDefaultRegisterables())
   ],
   bootstrap: [AppComponent]

@@ -2,11 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { Alimento } from '../../models/alimento.model';
 import { ComidaService } from '../../services/comida.service';
 import { DiarioService } from '../../services/diario.service';
+import { listStagger } from '../../animations';
 
 @Component({
   selector: 'app-buscador',
   standalone: false,
-  templateUrl: './buscador.component.html'
+  templateUrl: './buscador.component.html',
+  animations: [listStagger]
 })
 export class BuscadorComponent implements OnInit {
   resultados: Alimento[] = [];    

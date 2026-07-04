@@ -1,11 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { DiarioService } from '../../services/diario.service';
+import { listStagger } from '../../animations';
 
 @Component({
   selector: 'app-diario',
   standalone: false,
   templateUrl: './diario.component.html',
-  styleUrl: './diario.component.scss'
+  styleUrl: './diario.component.scss',
+  animations: [listStagger]
 })
 export class DiarioComponent implements OnInit {
   registros: any[] = [];
